@@ -1,0 +1,90 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Testing & Linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+ignis_control.db
+test_*.db
+backend/ignis_control.db
+backend/test_*.db
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+frontend/.env
+backend/.env
+!.env.example
+!frontend/.env.example
+!backend/.env.example
+
+# Mosquitto Broker credentials & runtime
+mosquitto/config/password.txt
+mosquitto/config/certs/*.key
+mosquitto/data/
+mosquitto/log/
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Uploads & Generated Media
+static/annotated/
+backend/static/annotated/
+*.mp4
+*.avi
+
+# Machine Learning Large Weights & Data
+yolo11n.pt
+ml/fire_detector/runs/
+ml/fire_detector/dataset/
+ml/fire_detector/hard_negatives/
+ml/fire_risk/data/firms_*.csv
+ml/fire_risk/data/weather_*.csv
+ml/fire_risk/data/dataset.csv
+ml/fire_risk/models/*.joblib
+
+# Operating System
+.DS_Store
+Thumbs.db
+Desktop.ini

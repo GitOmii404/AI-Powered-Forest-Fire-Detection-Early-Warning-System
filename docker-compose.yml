@@ -1,0 +1,149 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: ignis_postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ignis_db}
+      POSTGRES_USER: ${POSTGRES_USER:-ignis_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ignis_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-ignis_user} -d $${POSTGRES_DB:-ignis_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: ignis_mqtt
+    restart: unless-stopped
+    expose:
+      - "1883"
+    ports:
+      - "8883:8883"
+    environment:
+      MQTT_USER: ${MQTT_USER:-ignis_backend}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:-ignis_backend_secret}
+    entrypoint: >
+      sh -c "touch /mosquitto/config/password.txt /mosquitto/config/acl.conf &&
+             mosquitto_passwd -b /mosquitto/config/password.txt \"$$MQTT_USER\" \"$$MQTT_PASSWORD\" &&
+             exec /usr/sbin/mosquitto -c /mosquitto/config/mosquitto.conf"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -t 'ignis/nodes/+/telemetry' -u $${MQTT_USER:-ignis_backend} -P $${MQTT_PASSWORD:-ignis_backend_secret} -W 2 || exit 0"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Development Services (default profile with local volume mounts) ───
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ignis_backend
+    restart: unless-stopped
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+      - static_volume:/app/static
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ignis_user}:${POSTGRES_PASSWORD:-ignis_password}@postgres:5432/${POSTGRES_DB:-ignis_db}
+      ENV: development
+      HOST: 0.0.0.0
+      PORT: 8000
+      DETECTION_OUTPUT_DIR: static/annotated
+      MQTT_BROKER_HOST: mqtt
+      MQTT_BROKER_PORT: 1883
+      MQTT_USER: ${MQTT_USER:-ignis_backend}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:-ignis_backend_secret}
+      SIMULATION_ENABLED: ${SIMULATION_ENABLED:-true}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mqtt:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ignis_frontend
+    restart: unless-stopped
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # ── Production Profile (no source code volume mounts) ─────────────────
+  backend-prod:
+    profiles: ["production"]
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ignis_backend_prod
+    restart: unless-stopped
+    command: sh -c "python -m alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    volumes:
+      - static_volume:/app/static
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ignis_user}:${POSTGRES_PASSWORD:-ignis_password}@postgres:5432/${POSTGRES_DB:-ignis_db}
+      ENV: production
+      HOST: 0.0.0.0
+      PORT: 8000
+      LOG_FORMAT: json
+      DETECTION_OUTPUT_DIR: static/annotated
+      MQTT_BROKER_HOST: mqtt
+      MQTT_BROKER_PORT: 1883
+      MQTT_USER: ${MQTT_USER:-ignis_backend}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:-ignis_backend_secret}
+      SIMULATION_ENABLED: "false"
+      WS_TOKEN: ${WS_TOKEN:-ignis_secret_ws_token}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mqtt:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend-prod:
+    profiles: ["production"]
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ignis_frontend_prod
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend-prod:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  static_volume:
+  mosquitto_data:
+  mosquitto_log:

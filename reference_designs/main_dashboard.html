@@ -1,0 +1,468 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>IGNIS CONTROL - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Geist:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .topo-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10,10 C30,20 50,0 70,10 C90,20 100,50 90,70 C80,90 60,100 40,90 C20,80 0,70 10,50 C20,30 0,20 10,10 Z' fill='none' stroke='rgba(255,255,255,0.05)' stroke-width='1'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+        }
+        .glow-button {
+            box-shadow: inset 0 0 10px rgba(255,255,255,0.1);
+        }
+        .glow-red {
+            box-shadow: inset 0 0 15px rgba(239, 68, 68, 0.4);
+        }
+        .glow-green {
+            box-shadow: inset 0 0 10px rgba(6, 78, 59, 0.5);
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#27313f",
+                    "surface-variant": "#323533",
+                    "outline-variant": "#404944",
+                    "on-tertiary-fixed-variant": "#3d4756",
+                    "secondary": "#c0c6db",
+                    "surface-container": "#1d201e",
+                    "on-primary-fixed": "#002117",
+                    "surface-container-high": "#272b29",
+                    "on-secondary-container": "#aeb5c9",
+                    "primary-fixed-dim": "#95d3ba",
+                    "on-secondary-fixed-variant": "#404758",
+                    "background": "#111412",
+                    "secondary-container": "#404758",
+                    "primary-fixed": "#b0f0d6",
+                    "on-error": "#690005",
+                    "surface-bright": "#373a38",
+                    "on-background": "#e1e3e0",
+                    "on-surface-variant": "#bfc9c3",
+                    "secondary-fixed": "#dce2f7",
+                    "on-tertiary-container": "#a8b2c4",
+                    "on-secondary": "#293040",
+                    "surface-container-lowest": "#0c0f0d",
+                    "on-secondary-fixed": "#141b2b",
+                    "outline": "#89938d",
+                    "tertiary-fixed-dim": "#bdc7d9",
+                    "surface-container-highest": "#323533",
+                    "error-container": "#93000a",
+                    "inverse-surface": "#e1e3e0",
+                    "tertiary-container": "#3b4554",
+                    "on-primary-container": "#80bea6",
+                    "on-primary": "#003829",
+                    "tertiary-fixed": "#d9e3f6",
+                    "surface-dim": "#111412",
+                    "inverse-on-surface": "#2e312f",
+                    "on-primary-fixed-variant": "#0b513d",
+                    "on-tertiary-fixed": "#121c2a",
+                    "surface-tint": "#95d3ba",
+                    "primary-container": "#064e3b",
+                    "inverse-primary": "#2b6954",
+                    "tertiary": "#bdc7d9",
+                    "on-surface": "#e1e3e0",
+                    "error": "#ffb4ab",
+                    "surface-container-low": "#191c1b",
+                    "primary": "#95d3ba",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#c0c6db",
+                    "surface": "#111412"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "component-gap-md": "16px",
+                    "unit": "4px",
+                    "component-gap-sm": "8px",
+                    "container-margin": "24px",
+                    "section-gap": "32px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "label-sm": [
+                            "Geist"
+                    ],
+                    "mono-data": [
+                            "Geist"
+                    ],
+                    "headline-lg-mobile": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "title-md": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "mono-data": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "title-md": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen topo-bg font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 bg-surface-container border-b border-outline-variant">
+<div class="flex items-center gap-6">
+<h1 class="font-headline-lg text-headline-lg font-bold text-primary">IGNIS CONTROL</h1>
+<nav class="hidden md:flex gap-6 h-full items-center">
+<a class="font-title-md text-title-md text-primary border-b-2 border-primary pb-1 h-full flex items-center hover:bg-surface-container-high transition-colors active:scale-95 duration-150" href="#">Dashboard</a>
+<a class="font-title-md text-title-md text-on-surface-variant h-full flex items-center hover:bg-surface-container-high transition-colors active:scale-95 duration-150 px-2" href="#">Telemetry</a>
+<a class="font-title-md text-title-md text-on-surface-variant h-full flex items-center hover:bg-surface-container-high transition-colors active:scale-95 duration-150 px-2" href="#">Alert History</a>
+<a class="font-title-md text-title-md text-on-surface-variant h-full flex items-center hover:bg-surface-container-high transition-colors active:scale-95 duration-150 px-2" href="#">Maintenance</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:flex items-center gap-2 bg-red-600 text-white font-bold text-title-md px-6 py-3 rounded glow-red active:scale-95 duration-150 shadow-[0_0_20px_rgba(220,38,38,0.5)] hover:shadow-[0_0_20px_rgba(249,115,22,0.8)] hover:scale-105">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+                Simulate Fire Event
+            </button>
+<div class="flex gap-2">
+<button class="p-2 text-primary hover:bg-surface-container-high transition-colors rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-primary hover:bg-surface-container-high transition-colors rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<img alt="Operator Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A highly detailed close-up portrait of an environmental dispatch operator in a dark, tech-focused mission control room. The lighting is moody with subtle green and blue glows reflecting on their face. Modern corporate style, serious and professional mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvzNTD-YGgkiXPdIm2rl0l4hCFJ7Xhg6Sqnlg62exApj3Xcyv2Qqgrl1BEGcQ7OM9PV6tSeVrcbR0CH0xXgbkn5Gcx-DcutTdNBg_UOkaFZsCXOLlF5ipim6DHIRUa-iWDy69Y-7LOOmxx0CFqwrwFllw5plp75IDzIncLAyASxFLF2j5JHCmAwhcpLoF7q98_9iMbBH8uJ6nFzW18faQgdF3SoJ54wNGK1zpuJIBuYW9bPGUzfJqoO-eoRnF1CxNoX77ZdZIXStph">
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] flex flex-col p-component-gap-md bg-surface-container-low border-r border-outline-variant w-64 z-40 hidden lg:flex">
+<div class="mb-section-gap flex items-center gap-3">
+<img alt="Mission Control" class="w-10 h-10 rounded border border-outline-variant bg-surface-container object-cover" data-alt="A highly detailed crest or emblem for a futuristic forest ranger unit. The design features geometric mountains and a glowing green leaf motif set against a dark grey background. Sharp vectors, corporate mission-critical aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLT-2EcuSOMVLGhHQYT8VrIOAnxI8cS_ASshV2534PFM-x1grNMGsKM9Jeb2QS-GuvVTNutxmEzPoSCbBuevC9hbaH0NnbfXRRQ2aLy91vOFVocXAhXZ8yjxCabGQkyrnYr9BnH_cgAEiMizzF7UQUJc2smDrp0s0kRVt7cDWMzVOpbN7ZFWT3s0OfqYwsqBbLBg615SpNt7fwqs608-_wDbG33WazilwqYUdxmaVQ7K6fw4ASsb8wMu6XUyfaXOGQ9w6Q-pduimq0">
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Sector 7G</h2>
+<p class="font-label-sm text-label-sm text-primary">Vigilance Active</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-3 p-3 bg-primary-container text-on-primary-container rounded-lg font-label-sm text-label-sm transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">sensors</span>
+                Real-time Feed
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest rounded-lg font-label-sm text-label-sm transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">lan</span>
+                Sensor Network
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest rounded-lg font-label-sm text-label-sm transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">warning</span>
+                Risk Analysis
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest rounded-lg font-label-sm text-label-sm transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">health_and_safety</span>
+                System Health
+            </a>
+<a class="flex items-center gap-3 p-3 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest rounded-lg font-label-sm text-label-sm transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined">history</span>
+                Archive
+            </a>
+</nav>
+<button class="mt-auto mb-component-gap-md w-full bg-error text-on-error font-label-sm text-label-sm px-4 py-3 rounded-lg border border-red-500/50 glow-red hover:bg-red-600 transition-colors">
+            Emergency Protocols
+        </button>
+<div class="flex flex-col gap-2 pt-component-gap-md border-t border-outline-variant">
+<a class="flex items-center gap-3 p-2 text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined">help</span>
+                Help
+            </a>
+<a class="flex items-center gap-3 p-2 text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="pt-20 lg:pl-72 p-container-margin min-h-screen">
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter">
+<!-- Sensor Grid Area (Left/Center) -->
+<div class="xl:col-span-9 flex flex-col gap-section-gap">
+<!-- Header -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-1">Sensor Telemetry</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Live feeds from Sector 7G deployable nodes.</p>
+</div>
+<div class="flex gap-2">
+<span class="font-mono-data text-mono-data text-primary flex items-center gap-1 bg-surface-container-low px-2 py-1 rounded border border-outline-variant">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span> Live
+                        </span>
+</div>
+</div>
+<!-- Bento Grid for Sensors -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Node 1: Normal -->
+<div class="bg-surface-variant border border-white/10 rounded-lg p-component-gap-md relative overflow-hidden flex flex-col justify-between min-h-[160px]">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-label-sm text-label-sm text-on-surface">SENSOR-01</h3>
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+</div>
+<div class="flex gap-2 flex-wrap mt-auto">
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-outline-variant">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant font-light">thermostat</span>
+<span class="font-mono-data text-mono-data text-on-surface">22°C</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-outline-variant">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant font-light">water_drop</span>
+<span class="font-mono-data text-mono-data text-on-surface">45%</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-outline-variant w-full mt-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant font-light">air</span>
+<span class="font-mono-data text-mono-data text-on-surface">Smoke: Low</span>
+</div>
+</div>
+</div>
+<!-- Node 2: Warning -->
+<div class="bg-surface-variant border border-white/10 rounded-lg p-component-gap-md relative overflow-hidden flex flex-col justify-between min-h-[160px]">
+<div class="absolute top-0 left-0 w-1 h-full bg-yellow-600"></div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-label-sm text-label-sm text-on-surface">SENSOR-02</h3>
+<span class="material-symbols-outlined text-yellow-500 text-[20px]">warning</span>
+</div>
+<div class="flex gap-2 flex-wrap mt-auto">
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-outline-variant">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant font-light">thermostat</span>
+<span class="font-mono-data text-mono-data text-yellow-500">31°C</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-outline-variant">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant font-light">water_drop</span>
+<span class="font-mono-data text-mono-data text-on-surface">30%</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-outline-variant w-full mt-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant font-light">air</span>
+<span class="font-mono-data text-mono-data text-yellow-500">Smoke: Elevated</span>
+</div>
+</div>
+</div>
+<!-- Node 3: Critical -->
+<div class="bg-surface-variant border border-error/50 rounded-lg p-component-gap-md relative overflow-hidden flex flex-col justify-between min-h-[160px] glow-red">
+<div class="absolute top-0 left-0 w-1 h-full bg-error"></div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-label-sm text-label-sm text-on-surface">SENSOR-03</h3>
+<span class="material-symbols-outlined text-error text-[20px] animate-pulse">local_fire_department</span>
+</div>
+<div class="flex gap-2 flex-wrap mt-auto">
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-error/30">
+<span class="material-symbols-outlined text-[16px] text-error font-light">thermostat</span>
+<span class="font-mono-data text-mono-data text-error">45°C</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-error/30">
+<span class="material-symbols-outlined text-[16px] text-error font-light">water_drop</span>
+<span class="font-mono-data text-mono-data text-error">12%</span>
+</div>
+<div class="flex items-center gap-1 bg-error/20 px-2 py-1 rounded border border-error/50 w-full mt-1">
+<span class="material-symbols-outlined text-[16px] text-error font-light">air</span>
+<span class="font-mono-data text-mono-data text-error">Smoke: CRITICAL</span>
+</div>
+</div>
+</div>
+<!-- Node 4: Normal -->
+<div class="bg-surface-variant border border-white/10 rounded-lg p-component-gap-md relative overflow-hidden flex flex-col justify-between min-h-[160px]">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-label-sm text-label-sm text-on-surface">SENSOR-04</h3>
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+</div>
+<div class="flex gap-2 flex-wrap mt-auto">
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-outline-variant">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant font-light">thermostat</span>
+<span class="font-mono-data text-mono-data text-on-surface">21°C</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-outline-variant">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant font-light">water_drop</span>
+<span class="font-mono-data text-mono-data text-on-surface">48%</span>
+</div>
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-outline-variant w-full mt-1">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant font-light">air</span>
+<span class="font-mono-data text-mono-data text-on-surface">Smoke: None</span>
+</div>
+</div>
+</div>
+<!-- Add 4 more normal nodes quickly to complete grid of 8 -->
+<div class="bg-surface-variant border border-white/10 rounded-lg p-component-gap-md relative overflow-hidden flex flex-col justify-between min-h-[160px] opacity-75">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<h3 class="font-label-sm text-label-sm text-on-surface mb-2">SENSOR-05</h3>
+<div class="mt-auto font-mono-data text-mono-data text-on-surface-variant">NOMINAL</div>
+</div>
+<div class="bg-surface-variant border border-white/10 rounded-lg p-component-gap-md relative overflow-hidden flex flex-col justify-between min-h-[160px] opacity-75">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<h3 class="font-label-sm text-label-sm text-on-surface mb-2">SENSOR-06</h3>
+<div class="mt-auto font-mono-data text-mono-data text-on-surface-variant">NOMINAL</div>
+</div>
+<div class="bg-surface-variant border border-white/10 rounded-lg p-component-gap-md relative overflow-hidden flex flex-col justify-between min-h-[160px] opacity-75">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<h3 class="font-label-sm text-label-sm text-on-surface mb-2">SENSOR-07</h3>
+<div class="mt-auto font-mono-data text-mono-data text-on-surface-variant">NOMINAL</div>
+</div>
+<div class="bg-surface-variant border border-white/10 rounded-lg p-component-gap-md relative overflow-hidden flex flex-col justify-between min-h-[160px] opacity-75">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<h3 class="font-label-sm text-label-sm text-on-surface mb-2">SENSOR-08</h3>
+<div class="mt-auto font-mono-data text-mono-data text-on-surface-variant">NOMINAL</div>
+</div>
+</div>
+<!-- Live Sensor Analytics Bottom Section -->
+<div class="bg-surface-variant border border-white/10 rounded-lg p-component-gap-md">
+<div class="flex justify-between items-center border-b border-outline-variant pb-2 mb-4">
+<h3 class="font-title-md text-title-md text-on-surface">Live Sensor Analytics: SENSOR-03</h3>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">fullscreen</span>
+</button>
+</div>
+<!-- Placeholder for chart, using CSS styling for a structural look -->
+<div class="h-64 w-full bg-surface-container rounded border border-outline-variant relative overflow-hidden flex items-end px-4 pt-4 pb-8 gap-2">
+<!-- Grid lines mock -->
+<div class="absolute inset-0 border-b border-outline-variant border-opacity-30 top-1/4"></div>
+<div class="absolute inset-0 border-b border-outline-variant border-opacity-30 top-2/4"></div>
+<div class="absolute inset-0 border-b border-outline-variant border-opacity-30 top-3/4"></div>
+<!-- Mock Line Chart Path (CSS purely for visual representation in this single file context) -->
+<svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+<!-- Temp (Red) -->
+<path class="opacity-80" d="M0,80 Q20,70 40,80 T80,40 T100,20" fill="none" stroke="#ef4444" stroke-width="2"></path>
+<!-- Humidity (Blueish/Grey) -->
+<path class="opacity-50" d="M0,40 Q30,50 50,45 T80,60 T100,70" fill="none" stroke="#aeb5c9" stroke-width="2"></path>
+</svg>
+<!-- X axis labels -->
+<div class="absolute bottom-2 w-full flex justify-between pr-8 font-mono-data text-mono-data text-[10px] text-on-surface-variant">
+<span class="">10:00</span><span class="">10:15</span><span class="">10:30</span><span class="">10:45</span><span class="">11:00</span>
+</div>
+</div>
+<div class="flex gap-4 mt-4 justify-center">
+<div class="flex items-center gap-2"><div class="w-3 h-3 bg-error rounded-sm"></div><span class="font-label-sm text-label-sm text-on-surface">Temperature</span></div>
+<div class="flex items-center gap-2"><div class="w-3 h-3 bg-on-secondary-container rounded-sm"></div><span class="font-label-sm text-label-sm text-on-surface">Humidity</span></div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar Area (Alerts) -->
+<div class="xl:col-span-3 flex flex-col gap-component-gap-md h-[calc(100vh-120px)] sticky top-20">
+<div class="bg-surface-variant border border-white/10 rounded-lg flex flex-col h-full overflow-hidden">
+<div class="p-component-gap-md border-b border-outline-variant bg-surface-container-high flex justify-between items-center">
+<h3 class="font-title-md text-title-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">feed</span>
+                            Live Alerts Feed
+                        </h3>
+</div>
+<div class="flex-1 overflow-y-auto p-2 flex flex-col gap-2">
+<!-- Alert Item (Critical) -->
+<div class="bg-surface-container p-3 rounded border-l-4 border-l-error border border-outline-variant">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-sm text-label-sm text-error font-bold">CRITICAL</span>
+<span class="font-mono-data text-[10px] text-on-surface-variant">Just now</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface text-sm">Rapid temp increase detected. Possible ignition source.</p>
+<p class="font-mono-data text-mono-data text-on-surface-variant text-xs mt-1">Location: SENSOR-03</p>
+</div>
+<!-- Alert Item (Warning) -->
+<div class="bg-surface-container p-3 rounded border-l-4 border-l-yellow-500 border border-outline-variant">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-sm text-label-sm text-yellow-500 font-bold">WARNING</span>
+<span class="font-mono-data text-[10px] text-on-surface-variant">-2m</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface text-sm">Smoke spike detected. Investigating.</p>
+<p class="font-mono-data text-mono-data text-on-surface-variant text-xs mt-1">Location: SENSOR-02</p>
+</div>
+<!-- Alert Item (Info) -->
+<div class="bg-surface-container p-3 rounded border-l-4 border-l-primary border border-outline-variant">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-sm text-label-sm text-primary font-bold">INFO</span>
+<span class="font-mono-data text-[10px] text-on-surface-variant">-15m</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface text-sm">Routine diagnostic complete. All systems nominal.</p>
+<p class="font-mono-data text-mono-data text-on-surface-variant text-xs mt-1">Location: Sector Wide</p>
+</div>
+<!-- Alert Item (Info) -->
+<div class="bg-surface-container p-3 rounded border-l-4 border-l-primary border border-outline-variant opacity-75">
+<div class="flex justify-between items-start mb-1">
+<span class="font-label-sm text-label-sm text-primary font-bold">INFO</span>
+<span class="font-mono-data text-[10px] text-on-surface-variant">-1h</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface text-sm">Shift change recorded. Operator logging in.</p>
+</div>
+</div>
+<div class="p-component-gap-sm border-t border-outline-variant bg-surface-container text-center">
+<button class="font-label-sm text-label-sm text-primary hover:text-white transition-colors">View All Archive</button>
+</div>
+</div>
+<!-- Simulate Action (Mobile/Alt Placement if needed, but requested in layout) -->
+<button class="md:hidden w-full flex justify-center items-center gap-2 bg-transparent border-2 border-error text-error font-title-md text-title-md px-4 py-4 rounded glow-red active:scale-95 duration-150 hover:bg-error/10 hover:shadow-[0_0_20px_rgba(239,68,68,0.8)] hover:scale-105">
+<span class="material-symbols-outlined">local_fire_department</span>
+                    Simulate Fire Event
+                </button>
+</div>
+</div>
+</main>
+
+
+</body></html>

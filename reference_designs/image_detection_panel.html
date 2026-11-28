@@ -1,0 +1,322 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>ML Detection Testing - IGNIS CONTROL</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#27313f",
+                    "surface-variant": "#323533",
+                    "outline-variant": "#404944",
+                    "on-tertiary-fixed-variant": "#3d4756",
+                    "secondary": "#c0c6db",
+                    "surface-container": "#1d201e",
+                    "on-primary-fixed": "#002117",
+                    "surface-container-high": "#272b29",
+                    "on-secondary-container": "#aeb5c9",
+                    "primary-fixed-dim": "#95d3ba",
+                    "on-secondary-fixed-variant": "#404758",
+                    "background": "#111412",
+                    "secondary-container": "#404758",
+                    "primary-fixed": "#b0f0d6",
+                    "on-error": "#690005",
+                    "surface-bright": "#373a38",
+                    "on-background": "#e1e3e0",
+                    "on-surface-variant": "#bfc9c3",
+                    "secondary-fixed": "#dce2f7",
+                    "on-tertiary-container": "#a8b2c4",
+                    "on-secondary": "#293040",
+                    "surface-container-lowest": "#0c0f0d",
+                    "on-secondary-fixed": "#141b2b",
+                    "outline": "#89938d",
+                    "tertiary-fixed-dim": "#bdc7d9",
+                    "surface-container-highest": "#323533",
+                    "error-container": "#93000a",
+                    "inverse-surface": "#e1e3e0",
+                    "tertiary-container": "#3b4554",
+                    "on-primary-container": "#80bea6",
+                    "on-primary": "#003829",
+                    "tertiary-fixed": "#d9e3f6",
+                    "surface-dim": "#111412",
+                    "inverse-on-surface": "#2e312f",
+                    "on-primary-fixed-variant": "#0b513d",
+                    "on-tertiary-fixed": "#121c2a",
+                    "surface-tint": "#95d3ba",
+                    "primary-container": "#064e3b",
+                    "inverse-primary": "#2b6954",
+                    "tertiary": "#bdc7d9",
+                    "on-surface": "#e1e3e0",
+                    "error": "#ffb4ab",
+                    "surface-container-low": "#191c1b",
+                    "primary": "#95d3ba",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed-dim": "#c0c6db",
+                    "surface": "#111412"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "component-gap-md": "16px",
+                    "unit": "4px",
+                    "component-gap-sm": "8px",
+                    "container-margin": "24px",
+                    "section-gap": "32px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "label-sm": ["Geist"],
+                    "mono-data": ["Geist"],
+                    "headline-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "title-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "title-md": ["20px", {"lineHeight": "28px", "fontWeight": "500"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+            background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        /* Inner glow for buttons simulating backlit console */
+        .btn-glow {
+            box-shadow: inset 0 0 10px rgba(149, 211, 186, 0.2);
+        }
+        
+        .btn-glow-critical {
+            box-shadow: inset 0 0 10px rgba(255, 180, 171, 0.2);
+        }
+    </style>
+</head>
+<body class="font-body-md min-h-screen flex flex-col antialiased">
+<!-- TopNavBar (Hidden on desktop, mapped to desktop nav on top but spec says SideNav is for nav. Re-interpreting as a general top bar for actions/profile based on JSON provided) -->
+<header class="bg-surface-container dark:bg-surface-container fixed top-0 w-full z-50 flex justify-between items-center px-container-margin h-16 border-b border-outline-variant hidden md:flex">
+<div class="flex items-center gap-component-gap-md">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">IGNIS CONTROL</span>
+<!-- Navigation hidden in top bar as per SideNav presence, but if TopNav links are present, rendering them per JSON -->
+<nav class="hidden lg:flex gap-component-gap-md ml-section-gap">
+<a class="text-on-surface-variant font-title-md text-title-md hover:bg-surface-container-high transition-colors active:scale-95 duration-150 px-3 py-1 rounded" href="#">Dashboard</a>
+<a class="text-on-surface-variant font-title-md text-title-md hover:bg-surface-container-high transition-colors active:scale-95 duration-150 px-3 py-1 rounded" href="#">Telemetry</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-title-md text-title-md hover:bg-surface-container-high transition-colors active:scale-95 duration-150 px-3 py-1 rounded" href="#">Alert History</a> <!-- Mapped ML Detection Testing loosely to Alert/Analysis -->
+<a class="text-on-surface-variant font-title-md text-title-md hover:bg-surface-container-high transition-colors active:scale-95 duration-150 px-3 py-1 rounded" href="#">Maintenance</a>
+</nav>
+</div>
+<div class="flex items-center gap-container-margin">
+<!-- Search bar on left logic from JSON would be here, but layout is flex-between -->
+<button class="bg-error text-on-error px-4 py-2 rounded font-label-sm text-label-sm btn-glow-critical hover:bg-error-container hover:text-on-error-container transition-colors active:scale-95 duration-150 flex items-center gap-2 shadow-[0_0_15px_rgba(255,180,171,0.4)] font-bold border-2 border-error-container hover:scale-105 hover:shadow-[0_0_20px_rgba(249,115,22,0.8)]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+                Simulate Fire Event
+            </button>
+<div class="flex gap-component-gap-sm text-primary dark:text-primary">
+<button class="p-2 hover:bg-surface-container-high transition-colors active:scale-95 duration-150 rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-high transition-colors active:scale-95 duration-150 rounded-full">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<img alt="Operator Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" data-alt="A small, circular avatar portrait of an operator in a dim, tech-heavy control room setting, wearing a headset, illuminated by the cool blue light of monitors. The style is hyper-realistic and modern, fitting a high-stakes environmental surveillance system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuWYe2J8joEVzJjU5L5nVPRTwlQzmdNKw2LKqdcGfa9UXyTLaJDK4GDCDY4owwSzHwMYG-oclsnGuU7RMcVhWynXQuSfkoReE_mM8q9q71N90Kvjp1p-P8tjXEUN-KtjGz1fn90AEbxNLnT6x1soQ15n5r7iLN9HUxoimeC0Nd_2lglxQUCYtk6JfL8Zd9psubd59r6eX7LuBgWz01Itc0fBbmPOV8A4cypip_w46fQ70lW_3At3k2Uz3wp3BrdUobrbk-UHDjjk6c">
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="bg-surface-container-low dark:bg-surface-container-low docked left-0 h-full w-64 border-r border-outline-variant fixed left-0 top-16 h-[calc(100vh-64px)] flex flex-col p-component-gap-md hidden md:flex z-40">
+<div class="mb-section-gap">
+<div class="flex items-center gap-component-gap-sm mb-4">
+<div class="w-10 h-10 rounded bg-surface-variant flex items-center justify-center border border-outline-variant">
+<img alt="Mission Control" class="w-6 h-6 object-contain" data-alt="A sleek, minimalist logo emblem for 'Mission Control Sector 7G'. It features sharp geometric lines resembling a radar or satellite dish in glowing teal against a dark slate background, conveying a high-tech, vigilant aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWmZWwVqADW9ayonqsSIwpGL42nJGx28rLED_2_R63w8FJZwdIxe3O1NkGwWsengv6aLFakcUpn0MLRJiQzih-_-HEQxxUtsNAVj4x7m1edZhaWpWrQlw-9zpPcjECGAtQKwxlw7nyPrYDjL3fATo6xRZIL04iFSLo93KvtQimWPpX_WKgWPEFzsXf_b_9KJbOmSnKWV2JiQipjAwlTDXHebWByGUIHX04Jv6Q7JhbxM4Ej8tsdLmdI1DYFqx1PuZ86PS6GGmI19cs">
+</div>
+<div>
+<h2 class="font-title-md text-title-md text-on-surface">Sector 7G</h2>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Vigilance Active</p>
+</div>
+</div>
+<button class="w-full bg-error text-on-error py-2 rounded border border-error-container font-label-sm text-label-sm uppercase tracking-wider hover:bg-error-container hover:text-on-error-container transition-all active:scale-95 duration-150 btn-glow-critical">
+                Emergency Protocols
+            </button>
+</div>
+<nav class="flex-1 flex flex-col gap-component-gap-sm">
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+<span class="font-label-sm text-label-sm">Real-time Feed</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="lan">lan</span>
+<span class="font-label-sm text-label-sm">Sensor Network</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg bg-primary-container text-on-primary-container active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="font-label-sm text-label-sm">Risk Analysis</span> <!-- Semantic mapping: ML Detection relates closely to Risk Analysis -->
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="health_and_safety">health_and_safety</span>
+<span class="font-label-sm text-label-sm">System Health</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-sm text-label-sm">Archive</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-component-gap-sm pt-4 border-t border-outline-variant">
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label-sm text-label-sm">Help</span>
+</a>
+<a class="flex items-center gap-3 p-3 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-highest transition-all active:translate-x-1 duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label-sm text-label-sm">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 mt-16 p-container-margin overflow-y-auto">
+<div class="max-w-7xl mx-auto space-y-section-gap">
+<header class="flex justify-between items-end border-b border-outline-variant pb-4">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">ML Detection Testing</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Gaussian Mixture Model (GMM) evaluation environment for environmental anomalies.</p>
+</div>
+<div class="flex gap-2">
+<span class="inline-flex items-center gap-1 bg-surface-variant px-3 py-1 border border-outline/20 rounded font-mono-data text-mono-data text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">memory</span> Model: GMM-v4.2
+                    </span>
+<span class="inline-flex items-center gap-1 bg-surface-variant px-3 py-1 border border-outline/20 rounded font-mono-data text-mono-data text-on-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary-fixed"></span> Status: Ready
+                    </span>
+</div>
+</header>
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Upload Zone -->
+<div class="lg:col-span-12 bg-surface border border-outline/20 rounded-lg p-section-gap relative overflow-hidden group">
+<div class="absolute inset-0 bg-surface-container-high/50 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10 pointer-events-none">
+<span class="font-title-md text-title-md text-primary bg-surface-variant px-6 py-3 border border-outline/20 rounded shadow-lg">Drop imagery to analyze</span>
+</div>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-12 flex flex-col items-center justify-center text-center cursor-pointer hover:border-primary-fixed-dim transition-colors h-64 bg-surface-container/50">
+<span class="material-symbols-outlined text-display-lg text-on-surface-variant mb-4 group-hover:text-primary transition-colors">cloud_upload</span>
+<h3 class="font-title-md text-title-md text-on-surface mb-2">Drag &amp; Drop Target Imagery</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Supports high-res visible and IR spectrum TIFF, PNG, JPG (Max 50MB)</p>
+<button class="bg-primary-container text-on-primary-container border border-primary/20 px-6 py-2 rounded btn-glow font-label-sm text-label-sm uppercase tracking-wide hover:bg-primary hover:text-on-primary transition-colors">
+                            Select File
+                        </button>
+</div>
+</div>
+<!-- Comparison View -->
+<div class="lg:col-span-12">
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-4 border-b border-outline-variant pb-2">Analysis Results</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Original Image -->
+<div class="bg-surface-variant border border-outline/20 rounded-lg overflow-hidden flex flex-col">
+<div class="bg-surface-container-high px-4 py-2 border-b border-outline/20 flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface">Original Image (Input)</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">image</span>
+</div>
+<div class="relative h-80 bg-surface-container-lowest">
+<img alt="Original Forest Imagery" class="w-full h-full object-cover" data-alt="A high-resolution aerial photograph of a dense pine forest canopy taken during daytime. In the center, a subtle but noticeable plume of grey smoke is rising above the dark green tree line, indicating an early-stage forest fire. The lighting is slightly overcast but clear. The style is realistic environmental surveillance imagery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxO8O3oieoHQI1Orl4qFh0YyOj44durBLVa9GuMSol_strWkml5Eif_0YXiJfZeyLX1ogkRsAhZeY-fTf_AxxgXh8dwR1uxywQCbE3o2XMbg0GZbVEHzlRYfiJvVdxxEDCRks2ajwkiHCX2tH9ufDZZeZeLTvcTFoPiZeOH4ic2ugAr5FIX2slzWwH5echqozu-ePreKwTJ6ScbiW2H7cRdCUdobHPHGodHPujA407q1bAkSFd8KH8_M5AbNWFz-hYftI4rt3UlxbW">
+</div>
+</div>
+<!-- GMM Segmented Output -->
+<div class="bg-surface-variant border border-outline/20 rounded-lg overflow-hidden flex flex-col">
+<div class="bg-surface-container-high px-4 py-2 border-b border-outline/20 flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface">GMM Segmented Output</span>
+<div class="flex gap-2 items-center">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<span class="material-symbols-outlined text-[16px] text-error">local_fire_department</span>
+</div>
+</div>
+<div class="relative h-80 bg-surface-container-lowest">
+<img alt="Segmented Output" class="w-full h-full object-cover" data-alt="The identical aerial photograph of a dense pine forest, but heavily processed with a machine learning semantic segmentation mask. The background forest is desaturated into cool dark tones, while the rising smoke plume and hidden flames are highlighted in blazing, false-color neon red and yellow pixels to simulate a thermal/gmm detection overlay. High-tech analytical style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzZbprq4pSSymhBgHvoNFAgrdorpRfA9bmQxlpwGNnYW-3QPowtlZfJqZvz3LYGsFQwF0BTLD5os2SY9QAHSejd5B7CETT95WU6lPe_2GH7lbGi4ZciH3f3hunnHTqJsLByEt7zu-iYLQ9ZSBXiHBBcSOAOAac7C0qYD96ME8Jou_LWyKS3fQmxRRHfvndSDgk3cNkZIIRL4kYpDmx9KqywD0ZKEZx6bNgElDbPJ3lQ4V0UIg1MvjUTJT_9-q0tnJPAJwF00GIwZDm">
+<!-- Decorative UI overlay on image -->
+<div class="absolute inset-0 border-[1px] border-error/50 m-4 pointer-events-none">
+<div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-error"></div>
+<div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-error"></div>
+<div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-error"></div>
+<div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-error"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Summary Table / Data -->
+<div class="lg:col-span-12 bg-surface-variant border border-outline/20 rounded-lg p-section-gap relative">
+<!-- Left accent border for active alert -->
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error rounded-l-lg"></div>
+<h3 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-4 border-b border-outline-variant pb-2">Detection Summary</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-component-gap-md">
+<div class="flex flex-col gap-1 p-3 bg-surface-container border border-outline/10 rounded">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Confidence Score</span>
+<span class="font-headline-lg text-headline-lg text-primary">94.2%</span>
+</div>
+<div class="flex flex-col gap-1 p-3 bg-error-container/20 border border-error/30 rounded">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Detected Class</span>
+<span class="font-title-md text-title-md text-error font-bold flex items-center gap-2">
+<span class="material-symbols-outlined">warning</span> Forest Fire
+                            </span>
+</div>
+<div class="flex flex-col gap-1 p-3 bg-surface-container border border-outline/10 rounded">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Processing Time</span>
+<span class="font-mono-data text-mono-data text-on-surface">142 ms</span>
+</div>
+<div class="flex flex-col gap-1 p-3 bg-surface-container border border-outline/10 rounded">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Affected Area (Est.)</span>
+<span class="font-mono-data text-mono-data text-on-surface">2.4 Hectares</span>
+</div>
+</div>
+<div class="mt-6 flex justify-end gap-4">
+<button class="px-4 py-2 border border-outline/50 rounded text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors">Discard</button>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded btn-glow font-label-sm text-label-sm uppercase tracking-wide hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">verified</span> Validated
+                        </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Nav for Mobile (Hidden on Desktop) -->
+<div class="md:hidden fixed bottom-0 w-full bg-surface-container dark:bg-surface-container z-50 flex justify-around items-center h-16 pt-2 pb-safe border-t-0 drop-shadow-[0_-4px_6px_rgba(0,0,0,0.3)]">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-[10px]">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">sensors</span>
+<span class="font-label-sm text-[10px]">Telemetry</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<div class="bg-primary-container/30 px-4 py-1 rounded-full mb-1">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<span class="font-label-sm text-[10px]">Analysis</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-sm text-[10px]">Maintenance</span>
+</a>
+</div>
+
+
+</body></html>

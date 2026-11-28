@@ -1,0 +1,10 @@
+# YOLO11 Fire & Smoke Dataset Specification
+path: ./datasets/d-fire
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: fire
+  1: smoke
+

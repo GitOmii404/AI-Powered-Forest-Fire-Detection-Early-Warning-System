@@ -1,0 +1,23 @@
+[tool.ruff]
+# Target Python version
+target-version = "py311"
+
+# Line length match standard formatting
+line-length = 120
+
+# Select check rules (E/W: errors/warnings, F: Pyflakes, I: Import sorting)
+select = ["E", "F", "W", "I"]
+ignore = []
+
+# Exclude migrations or virtual environments
+exclude = [
+    ".git",
+    ".pytest_cache",
+    ".ruff_cache",
+    "venv",
+    "__pycache__",
+    "dist"
+]
+
+[tool.ruff.mccabe]
+max-complexity = 12

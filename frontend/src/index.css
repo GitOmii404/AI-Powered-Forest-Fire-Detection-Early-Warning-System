@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-outline-variant;
+  }
+  body {
+    @apply bg-background text-on-background;
+  }
+}
+
+@layer components {
+  /* Glassmorphic card surface */
+  .glass-card {
+    @apply bg-surface-container/80 backdrop-blur-xl border border-outline-variant/40 rounded-xl;
+  }
+
+  /* Elevated glassmorphic card */
+  .glass-card-elevated {
+    @apply bg-surface-container-high/80 backdrop-blur-xl border border-outline-variant/30 rounded-xl shadow-lg shadow-black/20;
+  }
+
+  /* Subtle inner glow for active states */
+  .glow-emerald {
+    box-shadow: inset 0 0 20px rgba(149, 211, 186, 0.08), 0 0 40px rgba(149, 211, 186, 0.04);
+  }
+
+  /* Pulse ring for critical alerts */
+  .pulse-ring {
+    @apply relative;
+  }
+  .pulse-ring::after {
+    content: '';
+    @apply absolute inset-0 rounded-full;
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+
+  /* Status dot */
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+  .status-dot-safe { @apply bg-emerald-400; }
+  .status-dot-warning { @apply bg-amber-400; }
+  .status-dot-danger { @apply bg-red-400; }
+  .status-dot-critical { @apply bg-red-500 animate-pulse; }
+}
+
+@layer utilities {
+  /* Topographic background pattern */
+  .topo-bg {
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10,10 C30,20 50,0 70,10 C90,20 100,50 90,70 C80,90 60,100 40,90 C20,80 0,70 10,50 C20,30 0,20 10,10 Z' fill='none' stroke='rgba(255,255,255,0.03)' stroke-width='1'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  /* Glow buttons */
+  .glow-button {
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
+  }
+  .glow-red {
+    box-shadow: inset 0 0 15px rgba(239, 68, 68, 0.4);
+  }
+  .glow-green {
+    box-shadow: inset 0 0 10px rgba(6, 78, 59, 0.5);
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-emerald-300;
+  }
+
+  /* Scrollbar hide */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Custom scrollbars for high-density console views */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111412;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1d201e;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #272b29;
+}
+
+/* Gauge animations */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+@keyframes gauge-fill {
+  from { stroke-dashoffset: 283; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Loading skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, #1d201e 25%, #272b29 50%, #1d201e 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
